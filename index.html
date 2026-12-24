@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVY PROJECT｜個人で、AIたちと、ゲームを作っています</title>
+<meta name="description" content="AVY PROJECTは沖縄の小さな個人ゲームプロジェクト。『うさたぬ合戦』『とり灯（仮）』『世紀末桃太郎』を開発中。">
+<style>
+  :root{
+    --night:#171d2b; --night2:#232c42; --paper:#faf5ea; --card:#fffdf7;
+    --ink:#2b2620; --muted:#6f6455; --line:#e6dbc4;
+    --gold:#d9a441; --gold-deep:#a8742a; --lantern:#e2703a; --moss:#3f5a46;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif;
+    font-size:19px;line-height:1.9;}
+  a{color:var(--gold-deep)}
+  img{max-width:100%}
+
+  /* ---------- ヒーロー ---------- */
+  .hero{position:relative;color:#fff;background:var(--night);overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,29,43,.25) 0%,rgba(23,29,43,.55) 62%,rgba(23,29,43,.92) 100%)}
+  .hero .inner{position:relative;max-width:880px;margin:0 auto;padding:96px 20px 72px;text-align:center}
+  .hero .kicker{letter-spacing:.42em;font-size:15px;color:var(--gold);margin:0 0 14px;font-weight:600}
+  .hero h1{font-size:56px;margin:0 0 16px;letter-spacing:.1em;line-height:1.25;
+    text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .hero .tagline{font-size:23px;margin:0 0 10px;font-weight:600}
+  .hero .sub{font-size:17px;color:#e8e2d2;margin:0}
+  .hero nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+  .hero nav a{background:rgba(255,253,247,.12);border:1px solid rgba(255,253,247,.45);
+    color:#fff;border-radius:999px;padding:9px 22px;text-decoration:none;font-size:17px;
+    backdrop-filter:blur(3px)}
+  .hero nav a:hover{background:var(--gold);border-color:var(--gold);color:#241a05}
+  /* ---------- キャラと動き ---------- */
+  .hero-chars{position:relative;display:flex;justify-content:center;align-items:flex-end;
+    gap:6px;margin-top:40px}
+  .hero-chars img{height:138px;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));
+    animation:bob 3.2s ease-in-out infinite}
+  .hero-chars img:nth-child(2){animation-delay:.5s;height:126px}
+  .hero-chars img:nth-child(3){animation-delay:1.1s}
+  .hero-chars img:nth-child(4){animation-delay:1.7s;height:126px}
+  .hero-chars img:hover{animation:hop .45s ease}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-22px)}100%{transform:translateY(0)}}
+  .star{position:absolute;background:#ffe9a8;border-radius:50%;opacity:.0;
+    animation:twinkle 3.6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.05}50%{opacity:.85}}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+  .peek{position:relative}
+  .peek img.peeker{position:absolute;right:18px;top:-64px;height:96px;width:auto;z-index:2;
+    animation:bob 3.8s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+  .walk-strip{overflow:hidden;background:var(--night);padding-top:10px}
+  .walk-track{display:flex;gap:44px;width:max-content;animation:walk 46s linear infinite}
+  .walk-track img{height:84px;width:auto;animation:bob 1.6s ease-in-out infinite}
+  .walk-track img:nth-child(2n){animation-delay:.4s}
+  .walk-track img:nth-child(3n){animation-delay:.8s}
+  @keyframes walk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    .hero-chars img,.walk-track,.walk-track img,.star,.peek img.peeker{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  .draft-note{position:relative;max-width:880px;margin:18px auto 0;padding:0 20px}
+  .draft-note p{background:#fdf3d8;border:1px dashed #c9a94e;border-radius:10px;
+    padding:10px 18px;font-size:16px;margin:0;color:#5c4a12}
+
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  section{margin-top:56px}
+  h2{font-size:28px;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+  h2::before{content:"";width:10px;height:30px;background:var(--gold);border-radius:3px;flex:none}
+  .sec-sub{color:var(--muted);margin:0 0 22px;font-size:17px}
+
+  /* ---------- 作品 ---------- */
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 10px 28px rgba(43,38,32,.08)}
+  .feature img{width:100%;display:block}
+  .feature .body{padding:26px 28px 30px}
+  .feature h3{font-size:27px;margin:0 0 2px}
+  .grid{display:grid;gap:20px;margin-top:20px}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  .work{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(43,38,32,.06)}
+  .work img{width:100%;display:block}
+  .work .body{padding:20px 24px 24px}
+  .work h3{font-size:23px;margin:0 0 2px}
+  .genre{color:var(--gold-deep);font-weight:600;font-size:16px;margin:0 0 10px}
+  .desc{margin:0 0 16px;font-size:17px}
+  .status{display:inline-block;border-radius:6px;padding:2px 12px;font-size:15px;margin-bottom:12px;font-weight:600}
+  .st-live{background:#fdeeda;color:#8a4d12;border:1px solid #f0c98f}
+  .st-dev{background:#eef2ea;color:var(--moss);border:1px solid #c4d2c0}
+  a.btn{display:inline-block;background:var(--gold-deep);color:#fff;text-decoration:none;
+    border-radius:9px;padding:10px 22px;font-size:16px;font-weight:600}
+  a.btn:hover{background:var(--gold)}
+  span.btn-off{display:inline-block;background:#eee7d6;color:var(--muted);
+    border-radius:9px;padding:10px 22px;font-size:16px}
+
+  /* ---------- お知らせ ---------- */
+  ul.news{list-style:none;margin:0;padding:0;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  ul.news li{padding:15px 24px;border-bottom:1px solid var(--line);font-size:17px}
+  ul.news li:last-child{border-bottom:none}
+  ul.news time{color:var(--gold-deep);font-weight:600;margin-right:16px;font-size:16px}
+  .tag{display:inline-block;background:#f1e8d5;border-radius:5px;padding:0 10px;
+    font-size:14px;margin-right:10px;color:#7a5c17}
+
+  /* ---------- 記録とSNS ---------- */
+  .record{background:linear-gradient(135deg,var(--night) 0%,var(--night2) 100%);
+    border-radius:16px;color:#f2ecdc;padding:30px 30px 34px}
+  .record h3{margin:0 0 8px;font-size:23px;color:#fff}
+  .record p{margin:0 0 18px;font-size:17px}
+  .record a.btn{background:var(--gold);color:#241a05}
+  .record a.btn:hover{background:#eabc6d}
+  .sns{display:flex;flex-wrap:wrap;gap:12px}
+  .sns a{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:13px 24px;text-decoration:none;color:var(--ink);font-size:18px;font-weight:600}
+  .sns a:hover{border-color:var(--gold);color:var(--gold-deep)}
+  .sns small{display:block;font-weight:400;color:var(--muted);font-size:14px;line-height:1.5}
+
+  .about p{margin:0 0 14px}
+  footer{margin-top:72px;background:var(--night);color:#cfc8b4}
+  footer .inner{max-width:880px;margin:0 auto;padding:34px 20px 40px;text-align:center;font-size:16px}
+  footer .fname{color:#fff;font-size:19px;letter-spacing:.25em;margin:0 0 8px;font-weight:600}
+  footer p{margin:4px 0}
+</style>
+</head>
+<body>
+
+  <!-- ヒーロー -->
+  <div class="hero">
+    <img class="bg" src="assets/usatanu-hero.webp" alt="">
+    <div class="shade"></div>
+    <div class="inner">
+      <p class="kicker">A V Y &nbsp; P R O J E C T</p>
+      <h1>AVY PROJECT</h1>
+      <p class="tagline">個人で、AIたちと一緒に、ゲームを作っています。</p>
+      <p class="sub">沖縄から。作っているゲームと、作っている途中の記録を置く場所です。</p>
+      <nav>
+        <a href="#works">作品</a>
+        <a href="#news">お知らせ</a>
+        <a href="#record">開発の記録</a>
+        <a href="#about">AVY PROJECTについて</a>
+        <a href="#sns">SNS</a>
+      </nav>
+      <span class="star" style="left:12%;top:18%;width:5px;height:5px"></span>
+      <span class="star" style="left:22%;top:10%;width:4px;height:4px;animation-delay:1.2s"></span>
+      <span class="star" style="left:78%;top:14%;width:5px;height:5px;animation-delay:.6s"></span>
+      <span class="star" style="left:87%;top:26%;width:4px;height:4px;animation-delay:2s"></span>
+      <span class="star" style="left:66%;top:8%;width:3px;height:3px;animation-delay:2.7s"></span>
+      <div class="hero-chars">
+        <img src="assets/ally-yukimaru.webp" alt="雪丸">
+        <img src="assets/ally-kota.webp" alt="紅太">
+        <img src="assets/ally-kakimaru.webp" alt="柿丸">
+        <img src="assets/ally-bunbuku.webp" alt="ぶんぶく">
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 作品 -->
+    <section id="works" class="reveal">
+      <h2>作品</h2>
+      <p class="sec-sub">いま作っているゲームたちです。</p>
+
+      <div class="feature">
+        <img src="assets/usatanu-hero.webp" alt="満月の丘で、雪丸・紅太・柿丸・ぶんぶくの四人が里の灯を見下ろしている">
+        <div class="body">
+          <h3>うさたぬ合戦</h3>
+          <p class="genre">オートチェス×和風オートバトルRPG</p>
+          <span class="status st-live">クローズドベータ実施中（テスター募集中）</span>
+          <p class="desc">むかし神さまだった、うさぎとたぬきのもふもふ合戦。あなたが決めるのは、だれをどこに置くかと、光った瞬間の奥義。絵本のような世界で、自動で進む戦いを見守るゲームです。</p>
+          <a class="btn" href="https://avyproject.github.io/usatanu-gassen/">作品ページへ</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="work">
+          <img src="assets/torito-store.jpg" alt="『とり灯（仮）』の店内の画面">
+          <div class="body">
+            <h3>とり灯（仮）</h3>
+            <p class="genre">居酒屋経営ゲーム</p>
+            <span class="status st-live">試作0.3（Windows用）を無料で公開中</span>
+            <p class="desc">小さな居酒屋の店主になって、注文を聞き、串を焼き、お酒を作る経営ゲーム。1晩は約7分、気軽に遊べます。</p>
+            <a class="btn" href="https://github.com/avyproject/izakaya-play">遊べるページへ</a>
+          </div>
+        </div>
+
+        <div class="work">
+          <img src="assets/momotaro-key.webp" alt="夕暮れの荒れた里を見下ろす桃太郎と、犬・猿・キジ">
+          <div class="body">
+            <h3>世紀末桃太郎</h3>
+            <p class="genre">世紀末×桃太郎の冒険</p>
+            <span class="status st-dev">開発中</span>
+            <p class="desc">世紀末の世界を旅する桃太郎のゲーム。うさたぬ合戦と並行して、ゆっくり作っています。</p>
+            <span class="btn-off">作品ページは準備中</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- お知らせ -->
+    <section id="news" class="reveal peek">
+      <img class="peeker" src="assets/ally-kakimaru.webp" alt="">
+      <h2>お知らせ</h2>
+      <p class="sec-sub">全作品のお知らせを、ここにまとめます。</p>
+      <ul class="news">
+        <li><time>2026.12.24</time><span class="tag">とり灯</span>試作0.3（Windows用）を無料で公開しました。<a href="https://github.com/avyproject/izakaya-play">遊べるページ</a></li>
+        <li><time>2026.12.14</time><span class="tag">うさたぬ合戦</span>クローズドベータのテスター募集を始めました。<a href="https://avyproject.github.io/usatanu-gassen/beta.html">募集ページ</a></li>
+        <li><time>2026.12.08</time><span class="tag">うさたぬ合戦</span>サウンドトラック全17曲をYouTubeで公開しました。</li>
+        <li><time>2026.11.26</time><span class="tag">AVY PROJECT</span>開発記のnote連載と、Instagramを始めました。</li>
+        <li><time>2026.11.23</time><span class="tag">うさたぬ合戦</span>公式サイトを公開しました。</li>
+      </ul>
+    </section>
+
+    <!-- 開発の記録 -->
+    <section id="record" class="reveal">
+      <div class="record">
+        <h3>開発の記録 ― AIとゲームを作る日々</h3>
+        <p>企画から開発、絵や音楽の制作までを、複数のAIと分担して進めています。うまくいったことも、失敗したことも、そのまま連載に書いています。『何も続かない私が、AIとゲームを作りはじめた』</p>
+        <a class="btn" href="https://note.com/avy_games">noteで読む</a>
+      </div>
+    </section>
+
+    <!-- について -->
+    <section id="about" class="about reveal">
+      <h2>AVY PROJECTについて</h2>
+      <p>AVY PROJECTは、沖縄で個人がやっている小さなゲームプロジェクトです。作るのは一人と、複数のAIたち。速く作って、遊んでもらって、直して育てる、を繰り返しています。</p>
+      <p>ゲームの配信・動画投稿については、各作品ページの決まりをご覧ください（『うさたぬ合戦』は<a href="https://avyproject.github.io/usatanu-gassen/">作品ページ</a>に掲載しています）。</p>
+      <p>ご連絡は、公式メール <a href="mailto:avyproject.games@gmail.com">avyproject.games@gmail.com</a> までお願いします。</p>
+    </section>
+
+    <!-- SNS -->
+    <section id="sns" class="reveal">
+      <h2>SNS</h2>
+      <p class="sec-sub">日々の進み具合は、こちらに出しています。</p>
+      <div class="sns">
+        <a href="https://x.com/avygame">X<small>@avygame</small></a>
+        <a href="https://note.com/avy_games">note<small>開発記の連載</small></a>
+        <a href="https://www.youtube.com/@avygame_jp">YouTube<small>PV・サウンドトラック・図鑑</small></a>
+        <a href="https://www.instagram.com/avyproject.games">Instagram<small>@avyproject.games</small></a>
+        <a href="https://www.tiktok.com/@avygame_jp">TikTok<small>@avygame_jp</small></a>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="walk-strip" aria-hidden="true">
+    <div class="walk-track">
+      <img src="assets/ally-yukimaru.webp" alt=""><img src="assets/ally-kota.webp" alt=""><img src="assets/ally-kakimaru.webp" alt=""><img src="assets/ally-bunbuku.webp" alt="">
+      <img src="assets/ally-yukimaru.webp" alt=""><img src="assets/ally-kota.webp" alt=""><img src="assets/ally-kakimaru.webp" alt=""><img src="assets/ally-bunbuku.webp" alt="">
+      <img src="assets/ally-yukimaru.webp" alt=""><img src="assets/ally-kota.webp" alt=""><img src="assets/ally-kakimaru.webp" alt=""><img src="assets/ally-bunbuku.webp" alt="">
+      <img src="assets/ally-yukimaru.webp" alt=""><img src="assets/ally-kota.webp" alt=""><img src="assets/ally-kakimaru.webp" alt=""><img src="assets/ally-bunbuku.webp" alt="">
+    </div>
+  </div>
+  <footer>
+    <div class="inner">
+      <p class="fname">AVY PROJECT</p>
+      <p>© AVY PROJECT</p>
+      <p>このサイトの文章・画像の無断転載はご遠慮ください。</p>
+    </div>
+  </footer>
+
+<script>
+  // スクロールでふわっと出す
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  // ヒーローの絵を少しだけスクロールに追従させる
+  var bg = document.querySelector('.hero img.bg');
+  if (bg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      if (y < 700) bg.style.transform = 'translateY(' + (y * 0.18) + 'px)';
+    }, {passive: true});
+  }
+</script>
+</body>
+</html>
