@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AVY PROJECT｜個人で、AIたちと、ゲームを作っています</title>
-<meta name="description" content="AVY PROJECTは沖縄の小さな個人ゲームプロジェクト。『うさたぬ合戦』『とり灯（仮）』『世紀末桃太郎』を開発中。">
+<meta name="description" content="AVY PROJECTは沖縄の小さな個人ゲームプロジェクト。『うさたぬ合戦』『いざかや天下』『世紀末桃太郎』を開発中。">
 <style>
   :root{
     --night:#171d2b; --night2:#232c42; --paper:#faf5ea; --card:#fffdf7;
@@ -63,8 +63,6 @@
     .hero-chars img,.walk-track,.walk-track img,.star,.peek img.peeker{animation:none}
     .reveal{opacity:1;transform:none;transition:none}
   }
-  .draft-note{position:relative;max-width:880px;margin:18px auto 0;padding:0 20px}
-  .draft-note p{background:#fdf3d8;border:1px dashed #c9a94e;border-radius:10px;
     padding:10px 18px;font-size:16px;margin:0;color:#5c4a12}
 
   .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
@@ -86,6 +84,8 @@
   .work img{width:100%;display:block}
   .work .body{padding:20px 24px 24px}
   .work h3{font-size:23px;margin:0 0 2px}
+  .work img.logo-img{border-radius:10px;margin:0 0 14px}
+  .work img.shot-img{border-radius:10px;margin:0 0 16px}
   .genre{color:var(--gold-deep);font-weight:600;font-size:16px;margin:0 0 10px}
   .desc{margin:0 0 16px;font-size:17px}
   .status{display:inline-block;border-radius:6px;padding:2px 12px;font-size:15px;margin-bottom:12px;font-weight:600}
@@ -178,13 +178,15 @@
 
       <div class="grid">
         <div class="work">
-          <img src="assets/torito-store.jpg" alt="『とり灯（仮）』の店内の画面">
+          <img src="assets/izakaya-title.webp" alt="『いざかや天下』のタイトル画面。夜の街の灯りに、のれんの題名ロゴ">
           <div class="body">
-            <h3>とり灯（仮）</h3>
-            <p class="genre">居酒屋経営ゲーム</p>
-            <span class="status st-live">試作0.3（Windows用）を無料で公開中</span>
-            <p class="desc">小さな居酒屋の店主になって、注文を聞き、串を焼き、お酒を作る経営ゲーム。1晩は約7分、気軽に遊べます。</p>
-            <a class="btn" href="https://github.com/avyproject/izakaya-play">遊べるページへ</a>
+            <img class="logo-img" src="assets/izakaya-capsule.webp" alt="『いざかや天下』の看板絵。のれんの下の賑わう店内で、店員がビールを運んでいる">
+            <h3>いざかや天下</h3>
+            <p class="genre">居酒屋経営シミュレーション（Izakaya Empire: Restaurant Simulator）</p>
+            <span class="status st-live">Steamで発売予定／ブラウザでお試し版が遊べます</span>
+            <p class="desc">小さな居酒屋の店主になって、注文を聞き、串を焼き、お酒を運ぶ経営シミュレーション。舞台は、新宿・有楽町・谷中と大阪・沖縄を混ぜた架空の街。バイトを雇って店を大きくし、街の食べ歩きで見つけた味を、自分の店の名物にしていきます。Steamでの発売に向けて開発中です。</p>
+            <img class="shot-img" src="assets/izakaya-shot.webp" alt="『いざかや天下』の店内。カウンターとテーブル席のある居酒屋で、店員が料理とビールを運んでいる">
+            <a class="btn" href="https://avyproject.github.io/izakaya-play/">ブラウザでお試し版を遊ぶ</a>
           </div>
         </div>
 
@@ -207,7 +209,8 @@
       <h2>お知らせ</h2>
       <p class="sec-sub">全作品のお知らせを、ここにまとめます。</p>
       <ul class="news">
-        <li><time>2026.12.24</time><span class="tag">とり灯</span>試作0.3（Windows用）を無料で公開しました。<a href="https://github.com/avyproject/izakaya-play">遊べるページ</a></li>
+        <li><time>2026.12.26</time><span class="tag">いざかや天下</span>題名が『いざかや天下』に決まりました。公式HPの作品紹介と画像を更新しました。</li>
+        <li><time>2026.12.24</time><span class="tag">とり灯</span>試作0.3（Windows用）を無料で公開しました。<a href="https://avyproject.github.io/izakaya-play/">遊べるページ</a></li>
         <li><time>2026.12.14</time><span class="tag">うさたぬ合戦</span>クローズドベータのテスター募集を始めました。<a href="https://avyproject.github.io/usatanu-gassen/beta.html">募集ページ</a></li>
         <li><time>2026.12.08</time><span class="tag">うさたぬ合戦</span>サウンドトラック全17曲をYouTubeで公開しました。</li>
         <li><time>2026.11.26</time><span class="tag">AVY PROJECT</span>開発記のnote連載と、Instagramを始めました。</li>
