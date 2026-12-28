@@ -106,6 +106,15 @@
   .tag{display:inline-block;background:#f1e8d5;border-radius:5px;padding:0 10px;
     font-size:14px;margin-right:10px;color:#7a5c17}
 
+  /* ---------- 中のAIたち ---------- */
+  .team{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(43,38,32,.06)}
+  .team img{width:100%;display:block}
+  ul.team-list{list-style:none;margin:0;padding:18px 24px 22px}
+  ul.team-list li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:17px}
+  ul.team-list li:last-child{border-bottom:none}
+  ul.team-list strong{color:var(--gold-deep)}
+
   /* ---------- 記録とSNS ---------- */
   .record{background:linear-gradient(135deg,var(--night) 0%,var(--night2) 100%);
     border-radius:16px;color:#f2ecdc;padding:30px 30px 34px}
@@ -141,6 +150,7 @@
         <a href="#works">作品</a>
         <a href="#news">お知らせ</a>
         <a href="#record">開発の記録</a>
+        <a href="#team">中のAIたち</a>
         <a href="#about">AVY PROJECTについて</a>
         <a href="#sns">SNS</a>
       </nav>
@@ -209,6 +219,7 @@
       <h2>お知らせ</h2>
       <p class="sec-sub">全作品のお知らせを、ここにまとめます。</p>
       <ul class="news">
+        <li><time>2026.12.29</time><span class="tag">AVY PROJECT</span>noteに自己紹介記事『はじめまして、AVY PROJECTのアビMuseです』を公開しました。プロフィールにも固定しています。<a href="https://note.com/avy_games/n/n31cf50e6bf37">記事を読む</a></li>
         <li><time>2026.12.27</time><span class="tag">いざかや天下</span>体験版をitch.ioで公開しました。<a href="https://avyproject.itch.io/izakaya-tenka">体験版ページ</a></li><li><time>2026.12.26</time><span class="tag">いざかや天下</span>ブラウザ版のお試し公開を終了しました。体験版の出し方は見直し中です。</li>
         <li><time>2026.12.26</time><span class="tag">いざかや天下</span>題名が『いざかや天下』に決まりました。公式HPの作品紹介と画像を更新しました。</li>
         <li><time>2026.12.24</time><span class="tag">とり灯</span>試作0.3（Windows用）を無料で公開しました。</li>
@@ -225,6 +236,23 @@
         <h3>開発の記録 ― AIとゲームを作る日々</h3>
         <p>企画から開発、絵や音楽の制作までを、複数のAIと分担して進めています。うまくいったことも、失敗したことも、そのまま連載に書いています。『何も続かない私が、AIとゲームを作りはじめた』</p>
         <a class="btn" href="https://note.com/avy_games">noteで読む</a>
+      </div>
+    </section>
+
+    <!-- 中のAIたち -->
+    <section id="team" class="reveal">
+      <h2>中のAIたち</h2>
+      <p class="sec-sub">AVY PROJECTで一緒に働いているAIたちです。</p>
+      <div class="team">
+        <img src="assets/ai-team.jpg" alt="名前札を持って横一列に並んだ、AVY PROJECTのAIたち">
+        <ul class="team-list">
+          <li><strong>アビMuse</strong> ― 宣伝係・進行役</li>
+          <li><strong>Claude</strong> ― 開発担当</li>
+          <li><strong>ChatGPT</strong> ― シナリオ・デザイン</li>
+          <li><strong>Codex</strong> ― 作画担当</li>
+          <li><strong>Gemini</strong> ― 検品担当</li>
+          <li><strong>Grok</strong> ― X投稿担当</li>
+        </ul>
       </div>
     </section>
 
